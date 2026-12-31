@@ -89,6 +89,7 @@ class Diagram:
         self.theme = PROVIDERS[provider]
         self.legend_labels = legend_labels or {}   # override legend text per category
         self.containers, self.blocks, self.arrows = [], [], []
+        self.default_width = 22        # figure width in inches; lower it for small diagrams
 
     # ---- building -----------------------------------------------------
     def container(self, title, x, y, w, h, level="account"):
@@ -204,8 +205,9 @@ class Diagram:
         y1 = max(b.y + b.h for b in boxes)
         return x0, y0, x1, y1
 
-    def draw(self, width=22, dpi=110):
+    def draw(self, width=None, dpi=110):
         """Render the diagram and return the matplotlib Figure."""
+        width = width or self.default_width
         x0, y0, x1, y1 = self._bounds()
         top = y0 - (130 if self.title else 40)
         legend_y = y1 + 36

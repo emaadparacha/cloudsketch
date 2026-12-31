@@ -2,7 +2,21 @@
 
 Draw cloud and software architecture diagrams in a few lines of Python, then save them as an image or as an editable draw.io file. It works for AWS, Azure, Google Cloud, IBM Cloud, or no cloud at all. The only dependency is matplotlib.
 
-![Multi-account AWS landing zone](docs/images/aws/landing_zone.png)
+**Website:** [emaadparacha.github.io/cloudsketch](https://emaadparacha.github.io/cloudsketch/)
+
+**IBM Cloud** ([code](examples/starter/ibm_web_app.py))
+
+![A web application on IBM Cloud](docs/images/starter/ibm_web_app.png)
+
+**AWS** ([code](examples/starter/aws_three_tier.py))
+
+![A three-tier application on AWS](docs/images/starter/aws_three_tier.png)
+
+**Microsoft Azure** ([code](examples/starter/azure_event_driven.py))
+
+![An event-driven application on Azure](docs/images/starter/azure_event_driven.png)
+
+Each of these is about fifteen lines of Python.
 
 ## Why use it
 
@@ -75,14 +89,19 @@ Every block and container also has `.left`, `.right`, `.top`, `.bottom` and `.ce
 
 There are 35 roles in [`cloudsketch/catalog.py`](cloudsketch/catalog.py); `cloudsketch.roles()` lists them. Providers rename services often, so treat the catalogue as a convenience and check it against the provider's current names. With no provider, roles use generic names such as "Kubernetes Cluster".
 
+For small diagrams, set `d.default_width = 12` (inches; the default is 22) so the boxes and text render larger.
+
 Colours, legend labels and provider themes live in [`cloudsketch/styles.py`](cloudsketch/styles.py).
 
 ## Examples
 
-Eighteen diagrams from fifteen scripts, each with a `build()` function you can copy and adapt.
+Twenty-one diagrams from eighteen scripts, each with a `build()` function you can copy and adapt.
 
 | Folder | Example | What it shows |
 |---|---|---|
+| `starter` | [`ibm_web_app.py`](examples/starter/ibm_web_app.py) | A small web application on IBM Cloud; the best one to copy first |
+| `starter` | [`aws_three_tier.py`](examples/starter/aws_three_tier.py) | A small three-tier application in one VPC |
+| `starter` | [`azure_event_driven.py`](examples/starter/azure_event_driven.py) | A small event-driven application on Container Apps |
 | `aws` | [`serverless_api.py`](examples/aws/serverless_api.py) | CloudFront, API Gateway, Lambda, DynamoDB and an async queue |
 | `aws` | [`landing_zone.py`](examples/aws/landing_zone.py) | Network, workload, management and security accounts around a Transit Gateway |
 | `azure` | [`web_app.py`](examples/azure/web_app.py) | Front Door, App Service, Azure SQL, Redis and background jobs |
@@ -126,6 +145,9 @@ The same `build(provider)` function, called four times.
 
 ### AWS: serverless web API
 ![Serverless web API](docs/images/aws/serverless_api.png)
+
+### AWS: multi-account landing zone
+![Multi-account AWS landing zone](docs/images/aws/landing_zone.png)
 
 ### No cloud: microservices, a delivery pipeline and an AI application
 ![Microservices](docs/images/general/microservices.png)

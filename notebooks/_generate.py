@@ -165,8 +165,8 @@ def installed():
         md("## Install\n\nRun **one** of the options below. The first installs from this repository and assumes "
            "the notebook is being run from the `notebooks/` folder."),
         code("# Option 1: from a local clone of the repository\n%pip install --quiet ..\n\n"
-             "# Option 2: straight from GitHub (replace with the repository's address)\n"
-             "# %pip install --quiet git+https://github.com/<owner>/cloudsketch.git"),
+             "# Option 2: straight from GitHub\n"
+             "# %pip install --quiet git+https://github.com/emaadparacha/cloudsketch.git"),
         code('import cloudsketch\nprint("cloudsketch", cloudsketch.__version__)'),
         md("## Quick start\n\nA container, two blocks and one arrow."),
         code(QUICK_START),

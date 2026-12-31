@@ -1,0 +1,300 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>cloudsketch: cloud architecture diagrams in Python</title>
+<meta name="description" content="Draw cloud architecture diagrams in a few lines of Python. Works for AWS, Azure, Google Cloud and IBM Cloud, and exports to PNG or editable draw.io files.">
+<meta property="og:title" content="cloudsketch">
+<meta property="og:description" content="Cloud architecture diagrams in a few lines of Python, with draw.io export.">
+<meta property="og:image" content="https://emaadparacha.github.io/cloudsketch/images/starter/ibm_web_app.png">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Cpath d='M20 46a12 12 0 0 1-1-24 16 16 0 0 1 30 4 10 10 0 0 1-1 20z' fill='%232F6FED'/%3E%3C/svg%3E">
+<style>
+:root {
+  --bg: #ffffff; --bg-soft: #f4f8fe; --sky: #e6f0fd; --ink: #1c2333; --muted: #5a6478;
+  --line: #dde4ef; --accent: #2f6fed; --accent-ink: #ffffff; --code-bg: #0f1729; --code-ink: #e6edf7;
+  --card: #ffffff; --shadow: 0 1px 2px rgba(20,40,80,.06), 0 8px 24px rgba(20,40,80,.07);
+  --ibm: #0f62fe; --aws: #ff9900; --azure: #0078d4; --gcp: #4285f4;
+}
+@media (prefers-color-scheme: dark) {
+  :root { --bg: #0e1420; --bg-soft: #131b2b; --sky: #16233b; --ink: #e8edf6; --muted: #9aa6bb;
+          --line: #263247; --card: #172135; --shadow: 0 1px 2px rgba(0,0,0,.4), 0 8px 24px rgba(0,0,0,.35);
+          --accent: #6d9bff; --accent-ink: #0e1420; }
+}
+* { box-sizing: border-box; }
+html { scroll-behavior: smooth; }
+body { margin: 0; font: 17px/1.6 -apple-system, BlinkMacSystemFont, "Segoe UI", Inter, Roboto, Helvetica, Arial, sans-serif;
+       color: var(--ink); background: var(--bg); }
+a { color: var(--accent); text-decoration: none; }
+a:hover { text-decoration: underline; }
+.wrap { max-width: 1080px; margin: 0 auto; padding: 0 24px; }
+nav { display: flex; align-items: center; justify-content: space-between; padding: 18px 0; }
+.brand { display: flex; align-items: center; gap: 10px; font-weight: 700; font-size: 20px; color: var(--ink); }
+.brand svg { width: 30px; height: 30px; }
+nav .links a { margin-left: 22px; color: var(--muted); font-size: 15px; }
+header { background: linear-gradient(180deg, var(--sky), var(--bg)); }
+.hero { padding: 56px 0 36px; text-align: center; }
+h1 { font-size: clamp(34px, 5.2vw, 56px); line-height: 1.08; letter-spacing: -0.02em; margin: 0 0 18px; }
+.lede { font-size: 20px; color: var(--muted); max-width: 720px; margin: 0 auto 28px; }
+.install { display: inline-flex; align-items: center; gap: 12px; background: var(--code-bg); color: var(--code-ink);
+           border-radius: 12px; padding: 12px 14px 12px 18px; font: 15px/1.4 ui-monospace, SFMono-Regular, Menlo, Consolas, monospace;
+           max-width: 100%; overflow-x: auto; }
+.install button { border: 0; border-radius: 8px; padding: 6px 12px; font: 600 13px/1 inherit; cursor: pointer;
+                  background: #2a3a5c; color: #fff; white-space: nowrap; }
+.install button:hover { background: #38508a; }
+.cta { margin-top: 22px; display: flex; gap: 12px; justify-content: center; flex-wrap: wrap; }
+.btn { display: inline-block; padding: 11px 20px; border-radius: 10px; font-weight: 600; font-size: 16px;
+       border: 1px solid var(--line); color: var(--ink); background: var(--card); }
+.btn.primary { background: var(--accent); color: var(--accent-ink); border-color: var(--accent); }
+.btn:hover { text-decoration: none; filter: brightness(1.05); }
+.clouds { margin-top: 26px; display: flex; gap: 8px; justify-content: center; flex-wrap: wrap; }
+.pill { font-size: 13px; font-weight: 600; padding: 5px 12px; border-radius: 999px; border: 1px solid var(--line);
+        background: var(--card); color: var(--muted); }
+.pill i { display: inline-block; width: 8px; height: 8px; border-radius: 50%; margin-right: 7px; }
+section { padding: 56px 0; }
+section.soft { background: var(--bg-soft); }
+h2 { font-size: 30px; letter-spacing: -0.01em; margin: 0 0 10px; }
+.sub { color: var(--muted); margin: 0 0 30px; max-width: 760px; }
+.shot { background: #fff; border: 1px solid var(--line); border-radius: 16px; box-shadow: var(--shadow); overflow: hidden; }
+.shot img { display: block; width: 100%; height: auto; }
+.starter { display: grid; gap: 28px; }
+.starter figure { margin: 0 auto; width: 100%; max-width: 880px; }
+.starter figcaption { display: flex; align-items: baseline; justify-content: space-between; gap: 12px; margin: 0 4px 10px; }
+.starter .name { font-weight: 700; font-size: 19px; }
+.starter .name i { display: inline-block; width: 10px; height: 10px; border-radius: 50%; margin-right: 9px; }
+pre { margin: 0; background: var(--code-bg); color: var(--code-ink); border-radius: 14px; padding: 22px 24px; overflow-x: auto;
+      font: 14.5px/1.65 ui-monospace, SFMono-Regular, Menlo, Consolas, monospace; box-shadow: var(--shadow); }
+pre .c { color: #8a9bbd; } pre .s { color: #a6e3a1; } pre .k { color: #89b4fa; }
+.two { display: grid; grid-template-columns: 1fr 1fr; gap: 32px; align-items: center; }
+.features { display: grid; grid-template-columns: repeat(3, 1fr); gap: 18px; }
+.feature { background: var(--card); border: 1px solid var(--line); border-radius: 14px; padding: 20px 22px; }
+.feature h3 { margin: 0 0 6px; font-size: 18px; }
+.feature p { margin: 0; color: var(--muted); font-size: 15.5px; }
+.tabs { display: flex; gap: 8px; flex-wrap: wrap; margin-bottom: 16px; }
+.tabs button { font: 600 15px/1 inherit; padding: 10px 16px; border-radius: 999px; border: 1px solid var(--line);
+               background: var(--card); color: var(--muted); cursor: pointer; }
+.tabs button[aria-selected="true"] { background: var(--accent); border-color: var(--accent); color: var(--accent-ink); }
+table { width: 100%; border-collapse: collapse; font-size: 15px; background: var(--card); border-radius: 14px; overflow: hidden;
+        border: 1px solid var(--line); }
+th, td { text-align: left; padding: 10px 14px; border-bottom: 1px solid var(--line); }
+th { font-size: 13px; text-transform: uppercase; letter-spacing: .04em; color: var(--muted); }
+tr:last-child td { border-bottom: 0; }
+td code { font: 13.5px ui-monospace, SFMono-Regular, Menlo, Consolas, monospace; background: var(--bg-soft); padding: 2px 6px; border-radius: 6px; }
+.tablewrap { overflow-x: auto; }
+.gallery { display: grid; grid-template-columns: repeat(3, 1fr); gap: 18px; }
+.tile { background: var(--card); border: 1px solid var(--line); border-radius: 14px; overflow: hidden; display: flex; flex-direction: column; }
+.tile .thumb { background: #fff; aspect-ratio: 16 / 9; display: block; overflow: hidden; border-bottom: 1px solid var(--line); }
+.tile .thumb img { width: 100%; height: 100%; object-fit: contain; display: block; }
+.tile .meta { padding: 12px 16px 14px; }
+.tile .tag { font-size: 12px; font-weight: 700; letter-spacing: .04em; text-transform: uppercase; }
+.tile h3 { margin: 2px 0 6px; font-size: 16.5px; }
+.tile .links { font-size: 14px; display: flex; gap: 14px; }
+footer { border-top: 1px solid var(--line); padding: 30px 0 46px; color: var(--muted); font-size: 14px; }
+@media (max-width: 860px) { .two, .features, .gallery { grid-template-columns: 1fr; } section { padding: 40px 0; } }
+@media (min-width: 861px) and (max-width: 1000px) { .gallery, .features { grid-template-columns: repeat(2, 1fr); } }
+</style>
+</head>
+<body>
+<header>
+  <div class="wrap">
+    <nav>
+      <a class="brand" href="#top" aria-label="cloudsketch home">
+        <svg viewBox="0 0 64 64" aria-hidden="true"><path d="M20 46a12 12 0 0 1-1-24 16 16 0 0 1 30 4 10 10 0 0 1-1 20z" fill="#2f6fed"/></svg>
+        cloudsketch
+      </a>
+      <div class="links">
+        <a href="#start">Quick start</a>
+        <a href="#gallery">Gallery</a>
+        <a href="https://github.com/emaadparacha/cloudsketch">GitHub</a>
+      </div>
+    </nav>
+    <div class="hero" id="top">
+      <h1>Cloud architecture diagrams,<br>sketched in Python.</h1>
+      <p class="lede">Describe your architecture in a few lines of code. Get a clean diagram as an image, or as a draw.io file you can keep editing by hand.</p>
+      <div class="install">
+        <span id="cmd">pip install git+https://github.com/emaadparacha/cloudsketch.git</span>
+        <button type="button" id="copy">Copy</button>
+      </div>
+      <div class="cta">
+        <a class="btn primary" href="#start">Get started</a>
+        <a class="btn" href="https://github.com/emaadparacha/cloudsketch">View on GitHub</a>
+      </div>
+      <div class="clouds">
+        <span class="pill"><i style="background:var(--ibm)"></i>IBM Cloud</span>
+        <span class="pill"><i style="background:var(--aws)"></i>AWS</span>
+        <span class="pill"><i style="background:var(--azure)"></i>Microsoft Azure</span>
+        <span class="pill"><i style="background:var(--gcp)"></i>Google Cloud</span>
+      </div>
+    </div>
+  </div>
+</header>
+
+<main>
+<section>
+  <div class="wrap">
+    <h2>About fifteen lines each</h2>
+    <p class="sub">Three small diagrams to show what you get. Every box, arrow and colour comes from the script linked beside it.</p>
+    <div class="starter">
+      <figure>
+        <figcaption><span class="name"><i style="background:var(--ibm)"></i>IBM Cloud</span>
+          <a href="https://github.com/emaadparacha/cloudsketch/blob/main/examples/starter/ibm_web_app.py">View the code</a></figcaption>
+        <div class="shot"><img src="images/starter/ibm_web_app.png" alt="A web application on IBM Cloud: users reach Code Engine through Cloud Internet Services, with a PostgreSQL database, object storage and Key Protect" width="1276" height="652"></div>
+      </figure>
+      <figure>
+        <figcaption><span class="name"><i style="background:var(--aws)"></i>AWS</span>
+          <a href="https://github.com/emaadparacha/cloudsketch/blob/main/examples/starter/aws_three_tier.py">View the code</a></figcaption>
+        <div class="shot"><img src="images/starter/aws_three_tier.png" alt="A three-tier application on AWS: a load balancer, EC2 servers, RDS, ElastiCache and AWS Backup inside one VPC" width="1281" height="709" loading="lazy"></div>
+      </figure>
+      <figure>
+        <figcaption><span class="name"><i style="background:var(--azure)"></i>Microsoft Azure</span>
+          <a href="https://github.com/emaadparacha/cloudsketch/blob/main/examples/starter/azure_event_driven.py">View the code</a></figcaption>
+        <div class="shot"><img src="images/starter/azure_event_driven.png" alt="An event-driven application on Azure: Front Door, Container Apps, Cosmos DB, Service Bus and Azure Functions" width="1276" height="652" loading="lazy"></div>
+      </figure>
+    </div>
+  </div>
+</section>
+
+<section class="soft" id="start">
+  <div class="wrap">
+    <h2>Quick start</h2>
+    <p class="sub">Blocks return objects you can connect. <code>connect()</code> picks the sides and routes the arrow, and <code>service()</code> looks up the right product name for your cloud.</p>
+<pre><span class="k">from</span> cloudsketch <span class="k">import</span> Diagram
+
+d = Diagram(<span class="s">"Web Application"</span>, provider=<span class="s">"ibm"</span>)      <span class="c"># aws, azure, gcp, ibm, or leave it out</span>
+
+users = d.block(<span class="s">"Users"</span>, <span class="s">"HTTPS 443"</span>, 0, 40, category=<span class="s">"external"</span>)
+edge  = d.service(<span class="s">"cdn_waf"</span>, 250, 40)                  <span class="c"># "Cloud Internet Services" on IBM Cloud</span>
+app   = d.service(<span class="s">"containers"</span>, 500, 40)               <span class="c"># "Code Engine"</span>
+db    = d.service(<span class="s">"sql_db"</span>, 750, 16, h=110, shape=<span class="s">"db"</span>)  <span class="c"># "Databases for PostgreSQL"</span>
+d.frame(<span class="s">"IBM Cloud Account"</span>, [edge, app, db], level=<span class="s">"account"</span>)
+
+d.chain(users, edge, app, flow=<span class="s">"ingress"</span>)
+d.connect(app, db, flow=<span class="s">"data"</span>)
+
+d.show()                           <span class="c"># inline in Jupyter</span>
+d.save(<span class="s">"web_app.png"</span>)              <span class="c"># image</span>
+d.save_drawio(<span class="s">"web_app.drawio"</span>)    <span class="c"># editable in draw.io</span></pre>
+  </div>
+</section>
+
+<section>
+  <div class="wrap">
+    <h2>One description, four clouds</h2>
+    <p class="sub">Name blocks by role and the built-in catalogue of 35 services supplies each provider's product name. This is one function, called four times.</p>
+    <div class="tabs" role="tablist" aria-label="Cloud provider">
+      <button type="button" role="tab" aria-selected="true" data-cloud="ibm">IBM Cloud</button>
+      <button type="button" role="tab" aria-selected="false" data-cloud="aws">AWS</button>
+      <button type="button" role="tab" aria-selected="false" data-cloud="azure">Microsoft Azure</button>
+      <button type="button" role="tab" aria-selected="false" data-cloud="gcp">Google Cloud</button>
+    </div>
+    <div class="shot"><img id="multi" src="images/multicloud/same_app_four_clouds_ibm.png" alt="A containerised web application drawn for the selected cloud provider" width="2100" height="760" loading="lazy"></div>
+    <div class="tablewrap" style="margin-top:28px">
+      <table>
+        <thead><tr><th>Role</th><th>IBM Cloud</th><th>AWS</th><th>Azure</th><th>Google Cloud</th></tr></thead>
+        <tbody>
+          <tr><td><code>kubernetes</code></td><td>Kubernetes Service</td><td>Amazon EKS</td><td>AKS</td><td>GKE</td></tr>
+          <tr><td><code>functions</code></td><td>Code Engine Functions</td><td>Lambda</td><td>Azure Functions</td><td>Cloud Run functions</td></tr>
+          <tr><td><code>sql_db</code></td><td>Databases for PostgreSQL</td><td>RDS for PostgreSQL</td><td>Database for PostgreSQL</td><td>Cloud SQL</td></tr>
+          <tr><td><code>object_storage</code></td><td>Cloud Object Storage</td><td>Amazon S3</td><td>Blob Storage</td><td>Cloud Storage</td></tr>
+          <tr><td><code>streaming</code></td><td>Event Streams</td><td>Kinesis Data Streams</td><td>Event Hubs</td><td>Pub/Sub</td></tr>
+          <tr><td><code>key_management</code></td><td>Key Protect</td><td>AWS KMS</td><td>Key Vault</td><td>Cloud KMS</td></tr>
+        </tbody>
+      </table>
+    </div>
+  </div>
+</section>
+
+<section class="soft">
+  <div class="wrap">
+    <h2>Why sketch in code</h2>
+    <p class="sub">A diagram that lives in a script can be reviewed, versioned and regenerated like everything else you ship.</p>
+    <div class="features">
+      <div class="feature"><h3>Diagrams as code</h3><p>Diff it in a pull request. Regenerate it when the design changes, instead of redrawing it.</p></div>
+      <div class="feature"><h3>Hands off to draw.io</h3><p>Exports native shapes with attached arrows, so anyone can keep editing on a canvas.</p></div>
+      <div class="feature"><h3>Layout helpers</h3><p>Rows, columns, self-sizing frames and auto-routed arrows keep scripts short.</p></div>
+      <div class="feature"><h3>Four clouds built in</h3><p>Provider themes and a service catalogue for IBM Cloud, AWS, Azure and Google Cloud.</p></div>
+      <div class="feature"><h3>One dependency</h3><p>Only matplotlib. No Graphviz, no icon packs, no browser.</p></div>
+      <div class="feature"><h3>Not only cloud</h3><p>The same blocks draw microservices, delivery pipelines and AI application flows.</p></div>
+    </div>
+  </div>
+</section>
+
+<section id="gallery">
+  <div class="wrap">
+    <h2>Gallery</h2>
+    <p class="sub">Reference architectures included with the library. Open the image, read the script, or download the draw.io file.</p>
+    <div class="gallery" id="tiles"></div>
+  </div>
+</section>
+</main>
+
+<footer>
+  <div class="wrap">
+    <p>cloudsketch is open source under the MIT licence. <a href="https://github.com/emaadparacha/cloudsketch">Source on GitHub</a>.</p>
+    <p>An independent project, not affiliated with or endorsed by Amazon Web Services, Microsoft, Google or IBM. Product and service names are trademarks of their respective owners. The diagrams are illustrative starting points, not validated designs.</p>
+  </div>
+</footer>
+
+<script>
+(function () {
+  var repo = "https://github.com/emaadparacha/cloudsketch/blob/main/examples/";
+  var colours = { ibm: "var(--ibm)", aws: "var(--aws)", azure: "var(--azure)", gcp: "var(--gcp)", general: "var(--muted)" };
+  var labels = { ibm: "IBM Cloud", aws: "AWS", azure: "Microsoft Azure", gcp: "Google Cloud", general: "Any platform" };
+  var items = [
+    ["ibm", "hub_spoke_landing_zone", "Hub-and-spoke landing zone"],
+    ["ibm", "openshift_multizone", "Multi-zone Red Hat OpenShift"],
+    ["ibm", "powervs_hybrid", "Hybrid cloud for AIX and IBM i"],
+    ["ibm", "three_tier_vpc", "Three-tier web application"],
+    ["ibm", "event_driven_data", "Event-driven data pipeline"],
+    ["aws", "landing_zone", "Multi-account landing zone"],
+    ["aws", "serverless_api", "Serverless web API"],
+    ["azure", "web_app", "Web application on App Service"],
+    ["azure", "analytics_platform", "Analytics platform"],
+    ["gcp", "cloud_run_services", "Microservices on Cloud Run"],
+    ["gcp", "data_analytics", "Streaming and batch analytics"],
+    ["general", "microservices", "Microservices with an event bus"],
+    ["general", "cicd_pipeline", "CI/CD delivery pipeline"],
+    ["general", "rag_application", "Retrieval-augmented generation app"]
+  ];
+  var host = document.getElementById("tiles");
+  items.forEach(function (it) {
+    var group = it[0], name = it[1], title = it[2];
+    var png = "images/" + group + "/" + name + ".png";
+    var tile = document.createElement("div");
+    tile.className = "tile";
+    var thumb = document.createElement("a");
+    thumb.className = "thumb"; thumb.href = png;
+    var img = document.createElement("img");
+    img.src = png; img.alt = title + " (" + labels[group] + ")"; img.loading = "lazy";
+    thumb.appendChild(img);
+    var meta = document.createElement("div");
+    meta.className = "meta";
+    var tag = document.createElement("div");
+    tag.className = "tag"; tag.textContent = labels[group]; tag.style.color = colours[group];
+    var h = document.createElement("h3"); h.textContent = title;
+    var links = document.createElement("div"); links.className = "links";
+    [["Code", repo + group + "/" + name + ".py"], ["draw.io", "drawio/" + group + "/" + name + ".drawio"], ["Image", png]]
+      .forEach(function (l) { var a = document.createElement("a"); a.textContent = l[0]; a.href = l[1]; links.appendChild(a); });
+    meta.appendChild(tag); meta.appendChild(h); meta.appendChild(links);
+    tile.appendChild(thumb); tile.appendChild(meta); host.appendChild(tile);
+  });
+
+  var multi = document.getElementById("multi");
+  var tabs = document.querySelectorAll(".tabs button");
+  tabs.forEach(function (b) {
+    b.addEventListener("click", function () {
+      tabs.forEach(function (t) { t.setAttribute("aria-selected", t === b ? "true" : "false"); });
+      multi.src = "images/multicloud/same_app_four_clouds_" + b.dataset.cloud + ".png";
+    });
+  });
+
+  var copy = document.getElementById("copy");
+  copy.addEventListener("click", function () {
+    var text = document.getElementById("cmd").textContent;
+    var done = function () { copy.textContent = "Copied"; setTimeout(function () { copy.textContent = "Copy"; }, 1500); };
+    if (navigator.clipboard && navigator.clipboard.writeText) { navigator.clipboard.writeText(text).then(done, function () {}); }
+  });
+})();
+</script>
+</body>
+</html>

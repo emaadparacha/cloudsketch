@@ -9,11 +9,17 @@ description = "Draw cloud and software architecture diagrams in a few lines of P
 readme = "README.md"
 requires-python = ">=3.9"
 license = { text = "MIT" }
+authors = [{ name = "Emaad Paracha" }]
 dependencies = ["matplotlib>=3.5"]
 keywords = ["architecture", "diagram", "cloud", "aws", "azure", "gcp", "ibm-cloud", "drawio", "matplotlib"]
 
 [project.optional-dependencies]
 dev = ["pytest"]
+
+[project.urls]
+Homepage = "https://emaadparacha.github.io/cloudsketch/"
+Repository = "https://github.com/emaadparacha/cloudsketch"
+Issues = "https://github.com/emaadparacha/cloudsketch/issues"
 
 [tool.setuptools]
 packages = ["cloudsketch"]
