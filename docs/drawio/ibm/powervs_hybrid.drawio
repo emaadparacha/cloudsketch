@@ -1,0 +1,141 @@
+<?xml version='1.0' encoding='utf-8'?>
+<mxfile host="cloudsketch">
+  <diagram name="Hybrid Cloud for AIX and IBM i with Power Virtual Server" id="cloudsketch-1">
+    <mxGraphModel dx="1600" dy="900" grid="1" gridSize="10" guides="1" tooltips="1" connect="1" arrows="1" fold="1" page="0" pageScale="1" math="0" shadow="0">
+      <root>
+        <mxCell id="0" />
+        <mxCell id="1" parent="0" />
+        <mxCell id="title" value="Hybrid Cloud for AIX and IBM i with Power Virtual Server" style="text;html=1;align=left;verticalAlign=middle;fontSize=26;fontStyle=1;fontColor=#2B2B2B;" vertex="1" parent="1">
+          <mxGeometry x="0" y="-100" width="1100" height="40" as="geometry" />
+        </mxCell>
+        <mxCell id="provider" value="IBM Cloud" style="text;html=1;align=left;verticalAlign=middle;fontSize=14;fontStyle=1;fontColor=#0F62FE;" vertex="1" parent="1">
+          <mxGeometry x="0" y="-58" width="400" height="24" as="geometry" />
+        </mxCell>
+        <mxCell id="c1" value="Power Virtual Server Workspace" style="rounded=1;absoluteArcSize=1;arcSize=20;html=1;whiteSpace=wrap;fillColor=#EDF4FC;strokeColor=#9AA5B1;strokeWidth=1;fontStyle=1;fontSize=12;fontColor=#3D4852;align=left;verticalAlign=bottom;labelPosition=center;verticalLabelPosition=top;spacingLeft=4;" vertex="1" parent="1">
+          <mxGeometry x="800" y="20" width="480" height="250" as="geometry" />
+        </mxCell>
+        <mxCell id="c2" value="Edge VPC" style="rounded=1;absoluteArcSize=1;arcSize=20;html=1;whiteSpace=wrap;fillColor=#EDF4FC;strokeColor=#9AA5B1;strokeWidth=1;fontStyle=1;fontSize=12;fontColor=#3D4852;align=left;verticalAlign=bottom;labelPosition=center;verticalLabelPosition=top;spacingLeft=4;" vertex="1" parent="1">
+          <mxGeometry x="800" y="340" width="480" height="250" as="geometry" />
+        </mxCell>
+        <mxCell id="c0" value="On-Premises" style="rounded=1;absoluteArcSize=1;arcSize=20;html=1;whiteSpace=wrap;fillColor=#FBF6EE;strokeColor=#9AA5B1;strokeWidth=1;fontStyle=1;fontSize=12;fontColor=#3D4852;align=left;verticalAlign=bottom;labelPosition=center;verticalLabelPosition=top;spacingLeft=4;" vertex="1" parent="1">
+          <mxGeometry x="0" y="120" width="230" height="230" as="geometry" />
+        </mxCell>
+        <mxCell id="b0" value="&lt;b&gt;AIX and IBM i Systems&lt;/b&gt;&lt;br&gt;&lt;font style=&quot;font-size: 10px;&quot;&gt;Existing Power Estate&lt;/font&gt;" style="rounded=1;absoluteArcSize=1;arcSize=16;strokeColor=#7A8794;html=1;whiteSpace=wrap;fillColor=#ECEEF1;fontSize=11;fontColor=#2B2B2B;" vertex="1" parent="1">
+          <mxGeometry x="20" y="160" width="190" height="62" as="geometry" />
+        </mxCell>
+        <mxCell id="b1" value="&lt;b&gt;Corporate Network&lt;/b&gt;&lt;br&gt;&lt;font style=&quot;font-size: 10px;&quot;&gt;Users and Applications&lt;/font&gt;" style="rounded=1;absoluteArcSize=1;arcSize=16;strokeColor=#7A8794;html=1;whiteSpace=wrap;fillColor=#ECEEF1;fontSize=11;fontColor=#2B2B2B;" vertex="1" parent="1">
+          <mxGeometry x="20" y="257" width="190" height="62" as="geometry" />
+        </mxCell>
+        <mxCell id="b2" value="&lt;b&gt;Direct Link&lt;/b&gt;&lt;br&gt;&lt;font style=&quot;font-size: 10px;&quot;&gt;Private Connectivity&lt;/font&gt;" style="rounded=1;absoluteArcSize=1;arcSize=16;strokeColor=#7A8794;html=1;whiteSpace=wrap;fillColor=#FFE2BF;fontSize=11;fontColor=#2B2B2B;" vertex="1" parent="1">
+          <mxGeometry x="300" y="257" width="170" height="62" as="geometry" />
+        </mxCell>
+        <mxCell id="b3" value="&lt;b&gt;Transit Gateway&lt;/b&gt;&lt;br&gt;&lt;font style=&quot;font-size: 10px;&quot;&gt;Power and VPC Routing&lt;/font&gt;" style="rounded=1;absoluteArcSize=1;arcSize=16;strokeColor=#7A8794;html=1;whiteSpace=wrap;fillColor=#FFE2BF;fontSize=11;fontColor=#2B2B2B;" vertex="1" parent="1">
+          <mxGeometry x="540" y="257" width="180" height="62" as="geometry" />
+        </mxCell>
+        <mxCell id="b4" value="&lt;b&gt;AIX LPARs&lt;/b&gt;&lt;br&gt;&lt;font style=&quot;font-size: 10px;&quot;&gt;Application and Database&lt;/font&gt;" style="rounded=1;absoluteArcSize=1;arcSize=16;strokeColor=#7A8794;html=1;whiteSpace=wrap;fillColor=#CFE2F8;fontSize=11;fontColor=#2B2B2B;" vertex="1" parent="1">
+          <mxGeometry x="830" y="60" width="190" height="62" as="geometry" />
+        </mxCell>
+        <mxCell id="b5" value="&lt;b&gt;IBM i LPARs&lt;/b&gt;&lt;br&gt;&lt;font style=&quot;font-size: 10px;&quot;&gt;Line-of-Business Systems&lt;/font&gt;" style="rounded=1;absoluteArcSize=1;arcSize=16;strokeColor=#7A8794;html=1;whiteSpace=wrap;fillColor=#CFE2F8;fontSize=11;fontColor=#2B2B2B;" vertex="1" parent="1">
+          <mxGeometry x="830" y="170" width="190" height="62" as="geometry" />
+        </mxCell>
+        <mxCell id="b6" value="&lt;b&gt;Storage Volumes&lt;/b&gt;&lt;br&gt;&lt;font style=&quot;font-size: 10px;&quot;&gt;Flash Tiers&lt;/font&gt;" style="rounded=1;absoluteArcSize=1;arcSize=16;strokeColor=#7A8794;html=1;whiteSpace=wrap;fillColor=#D5EDD0;fontSize=11;fontColor=#2B2B2B;" vertex="1" parent="1">
+          <mxGeometry x="1060" y="115" width="190" height="62" as="geometry" />
+        </mxCell>
+        <mxCell id="b7" value="&lt;b&gt;Power Virtual Server&lt;/b&gt;&lt;br&gt;&lt;font style=&quot;font-size: 10px;&quot;&gt;Second Region for DR&lt;/font&gt;" style="rounded=1;absoluteArcSize=1;arcSize=16;strokeColor=#7A8794;html=1;whiteSpace=wrap;fillColor=#CFE2F8;fontSize=11;fontColor=#2B2B2B;" vertex="1" parent="1">
+          <mxGeometry x="1370" y="115" width="200" height="62" as="geometry" />
+        </mxCell>
+        <mxCell id="b8" value="&lt;b&gt;Bastion or Client VPN&lt;/b&gt;&lt;br&gt;&lt;font style=&quot;font-size: 10px;&quot;&gt;Administrator Access&lt;/font&gt;" style="rounded=1;absoluteArcSize=1;arcSize=16;strokeColor=#7A8794;html=1;whiteSpace=wrap;fillColor=#FFE2BF;fontSize=11;fontColor=#2B2B2B;" vertex="1" parent="1">
+          <mxGeometry x="830" y="380" width="190" height="62" as="geometry" />
+        </mxCell>
+        <mxCell id="b9" value="&lt;b&gt;Private Endpoints&lt;/b&gt;&lt;br&gt;&lt;font style=&quot;font-size: 10px;&quot;&gt;Cloud Service Access&lt;/font&gt;" style="rounded=1;absoluteArcSize=1;arcSize=16;strokeColor=#7A8794;html=1;whiteSpace=wrap;fillColor=#FFE2BF;fontSize=11;fontColor=#2B2B2B;" vertex="1" parent="1">
+          <mxGeometry x="830" y="490" width="190" height="62" as="geometry" />
+        </mxCell>
+        <mxCell id="b10" value="&lt;b&gt;Virtual Servers&lt;/b&gt;&lt;br&gt;&lt;font style=&quot;font-size: 10px;&quot;&gt;Proxy, Backup, Tooling&lt;/font&gt;" style="rounded=1;absoluteArcSize=1;arcSize=16;strokeColor=#7A8794;html=1;whiteSpace=wrap;fillColor=#CFE2F8;fontSize=11;fontColor=#2B2B2B;" vertex="1" parent="1">
+          <mxGeometry x="1060" y="435" width="190" height="62" as="geometry" />
+        </mxCell>
+        <mxCell id="b11" value="&lt;b&gt;Object Storage&lt;/b&gt;&lt;br&gt;&lt;font style=&quot;font-size: 10px;&quot;&gt;Backups, Archives&lt;/font&gt;" style="rounded=1;absoluteArcSize=1;arcSize=16;strokeColor=#7A8794;html=1;whiteSpace=wrap;fillColor=#E8DDF5;fontSize=11;fontColor=#2B2B2B;" vertex="1" parent="1">
+          <mxGeometry x="1370" y="490" width="200" height="62" as="geometry" />
+        </mxCell>
+        <mxCell id="b12" value="&lt;b&gt;Key Protect&lt;/b&gt;&lt;br&gt;&lt;font style=&quot;font-size: 10px;&quot;&gt;Encryption Keys&lt;/font&gt;" style="rounded=1;absoluteArcSize=1;arcSize=16;strokeColor=#7A8794;html=1;whiteSpace=wrap;fillColor=#E8DDF5;fontSize=11;fontColor=#2B2B2B;" vertex="1" parent="1">
+          <mxGeometry x="1370" y="380" width="200" height="62" as="geometry" />
+        </mxCell>
+        <mxCell id="a0" value="Private" edge="1" parent="1" source="b1" target="b2" style="edgeStyle=none;rounded=0;html=1;strokeColor=#2B2B2B;strokeWidth=2;endArrow=block;endFill=1;fontSize=11;fontColor=#2B2B2B;labelBackgroundColor=#FFFFFF;exitX=1;exitY=0.5;exitDx=0;exitDy=0;entryX=0;entryY=0.5;entryDx=0;entryDy=0;">
+          <mxGeometry relative="1" as="geometry">
+            <mxPoint x="210" y="288" as="sourcePoint" />
+            <mxPoint x="300" y="288" as="targetPoint" />
+          </mxGeometry>
+        </mxCell>
+        <mxCell id="a1" value="" edge="1" parent="1" source="b2" target="b3" style="edgeStyle=none;rounded=0;html=1;strokeColor=#2B2B2B;strokeWidth=2;endArrow=block;endFill=1;fontSize=11;fontColor=#2B2B2B;labelBackgroundColor=#FFFFFF;exitX=1;exitY=0.5;exitDx=0;exitDy=0;entryX=0;entryY=0.5;entryDx=0;entryDy=0;">
+          <mxGeometry relative="1" as="geometry">
+            <mxPoint x="470" y="288" as="sourcePoint" />
+            <mxPoint x="540" y="288" as="targetPoint" />
+          </mxGeometry>
+        </mxCell>
+        <mxCell id="a2" value="" edge="1" parent="1" source="b3" target="c1" style="edgeStyle=none;rounded=0;html=1;strokeColor=#2B2B2B;strokeWidth=2;endArrow=block;endFill=1;fontSize=11;fontColor=#2B2B2B;labelBackgroundColor=#FFFFFF;exitX=1;exitY=0.5;exitDx=0;exitDy=0;entryX=0;entryY=0.5;entryDx=0;entryDy=0;">
+          <mxGeometry relative="1" as="geometry">
+            <mxPoint x="720" y="288" as="sourcePoint" />
+            <mxPoint x="800" y="145" as="targetPoint" />
+            <Array as="points">
+              <mxPoint x="760" y="288" />
+              <mxPoint x="760" y="145" />
+            </Array>
+          </mxGeometry>
+        </mxCell>
+        <mxCell id="a3" value="" edge="1" parent="1" source="b3" target="c2" style="edgeStyle=none;rounded=0;html=1;strokeColor=#2B2B2B;strokeWidth=2;endArrow=block;endFill=1;fontSize=11;fontColor=#2B2B2B;labelBackgroundColor=#FFFFFF;exitX=1;exitY=0.5;exitDx=0;exitDy=0;entryX=0;entryY=0.5;entryDx=0;entryDy=0;">
+          <mxGeometry relative="1" as="geometry">
+            <mxPoint x="720" y="288" as="sourcePoint" />
+            <mxPoint x="800" y="465" as="targetPoint" />
+            <Array as="points">
+              <mxPoint x="760" y="288" />
+              <mxPoint x="760" y="465" />
+            </Array>
+          </mxGeometry>
+        </mxCell>
+        <mxCell id="a4" value="" edge="1" parent="1" source="b4" target="b6" style="edgeStyle=none;rounded=0;html=1;strokeColor=#2E7D32;strokeWidth=2;endArrow=block;endFill=1;fontSize=11;fontColor=#2E7D32;labelBackgroundColor=#FFFFFF;exitX=1;exitY=0.5;exitDx=0;exitDy=0;entryX=0;entryY=0.5;entryDx=0;entryDy=0;">
+          <mxGeometry relative="1" as="geometry">
+            <mxPoint x="1020" y="91" as="sourcePoint" />
+            <mxPoint x="1060" y="146" as="targetPoint" />
+            <Array as="points">
+              <mxPoint x="1040" y="91" />
+              <mxPoint x="1040" y="146" />
+            </Array>
+          </mxGeometry>
+        </mxCell>
+        <mxCell id="a5" value="" edge="1" parent="1" source="b5" target="b6" style="edgeStyle=none;rounded=0;html=1;strokeColor=#2E7D32;strokeWidth=2;endArrow=block;endFill=1;fontSize=11;fontColor=#2E7D32;labelBackgroundColor=#FFFFFF;exitX=1;exitY=0.5;exitDx=0;exitDy=0;entryX=0;entryY=0.5;entryDx=0;entryDy=0;">
+          <mxGeometry relative="1" as="geometry">
+            <mxPoint x="1020" y="201" as="sourcePoint" />
+            <mxPoint x="1060" y="146" as="targetPoint" />
+            <Array as="points">
+              <mxPoint x="1040" y="201" />
+              <mxPoint x="1040" y="146" />
+            </Array>
+          </mxGeometry>
+        </mxCell>
+        <mxCell id="a6" value="Replication" edge="1" parent="1" source="b6" target="b7" style="edgeStyle=none;rounded=0;html=1;strokeColor=#2E7D32;strokeWidth=2;endArrow=block;endFill=1;fontSize=11;fontColor=#2E7D32;labelBackgroundColor=#FFFFFF;startArrow=block;startFill=1;exitX=1;exitY=0.5;exitDx=0;exitDy=0;entryX=0;entryY=0.5;entryDx=0;entryDy=0;">
+          <mxGeometry relative="1" as="geometry">
+            <mxPoint x="1250" y="146" as="sourcePoint" />
+            <mxPoint x="1370" y="146" as="targetPoint" />
+          </mxGeometry>
+        </mxCell>
+        <mxCell id="a7" value="Backups" edge="1" parent="1" source="b9" target="b11" style="edgeStyle=none;rounded=0;html=1;strokeColor=#2E7D32;strokeWidth=2;endArrow=block;endFill=1;fontSize=11;fontColor=#2E7D32;labelBackgroundColor=#FFFFFF;exitX=1;exitY=0.5;exitDx=0;exitDy=0;entryX=0;entryY=0.5;entryDx=0;entryDy=0;">
+          <mxGeometry relative="1" as="geometry">
+            <mxPoint x="1020" y="521" as="sourcePoint" />
+            <mxPoint x="1370" y="521" as="targetPoint" />
+          </mxGeometry>
+        </mxCell>
+        <mxCell id="k0" value="Network and Edge" style="rounded=1;arcSize=50;html=1;whiteSpace=wrap;fillColor=#FFE2BF;strokeColor=#7A8794;fontSize=11;fontColor=#2B2B2B;" vertex="1" parent="1">
+          <mxGeometry x="0" y="626" width="190" height="34" as="geometry" />
+        </mxCell>
+        <mxCell id="k1" value="Compute (Power and x86)" style="rounded=1;arcSize=50;html=1;whiteSpace=wrap;fillColor=#CFE2F8;strokeColor=#7A8794;fontSize=11;fontColor=#2B2B2B;" vertex="1" parent="1">
+          <mxGeometry x="215" y="626" width="190" height="34" as="geometry" />
+        </mxCell>
+        <mxCell id="k2" value="Storage" style="rounded=1;arcSize=50;html=1;whiteSpace=wrap;fillColor=#D5EDD0;strokeColor=#7A8794;fontSize=11;fontColor=#2B2B2B;" vertex="1" parent="1">
+          <mxGeometry x="430" y="626" width="190" height="34" as="geometry" />
+        </mxCell>
+        <mxCell id="k3" value="Platform Services" style="rounded=1;arcSize=50;html=1;whiteSpace=wrap;fillColor=#E8DDF5;strokeColor=#7A8794;fontSize=11;fontColor=#2B2B2B;" vertex="1" parent="1">
+          <mxGeometry x="645" y="626" width="190" height="34" as="geometry" />
+        </mxCell>
+      </root>
+    </mxGraphModel>
+  </diagram>
+</mxfile>

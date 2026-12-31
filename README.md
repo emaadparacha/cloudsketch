@@ -1,0 +1,159 @@
+# cloudsketch
+
+Draw cloud and software architecture diagrams in a few lines of Python, then save them as an image or as an editable draw.io file. It works for AWS, Azure, Google Cloud, IBM Cloud, or no cloud at all. The only dependency is matplotlib.
+
+![Multi-account AWS landing zone](docs/images/aws/landing_zone.png)
+
+## Why use it
+
+- **Diagrams as code.** A diagram is a short script you can review, diff and regenerate, instead of a binary file someone has to redraw.
+- **One description, any cloud.** Name a block by its role (`"kubernetes"`, `"object_storage"`) and the built-in catalogue supplies the right product name for each provider.
+- **It hands off cleanly.** `save_drawio()` writes native draw.io shapes with attached arrows, so colleagues who prefer a canvas can keep editing by hand.
+- **Not only cloud.** Containers, blocks and arrows are generic, so the same tool draws microservices, delivery pipelines and AI application flows.
+- **Nothing to install but matplotlib.** No Graphviz, no icon packs, no browser.
+
+## Install
+
+```
+pip install .
+```
+
+Python 3.9 or later.
+
+## Quick start
+
+```python
+from cloudsketch import Diagram
+
+d = Diagram("My architecture", provider="aws")       # aws, azure, gcp, ibm or omit
+d.container("VPC", 0, 0, 480, 220, level="vpc")
+app = d.block("App", "3 Workers", 30, 80, 170, 62, category="compute")
+db = d.service("sql_db", 290, 50, 160, 120, shape="db")   # "RDS for PostgreSQL" on aws
+d.connect(app, db, label="5432", flow="data")        # picks sides and route for you
+
+d.show()                          # draw it inline (Jupyter) or in a window
+d.save("diagram.png")             # image
+d.save_drawio("diagram.drawio")   # editable draw.io / diagrams.net file
+```
+
+## Concepts
+
+| Thing | What it is | Options |
+|---|---|---|
+| **Container** | A labelled region that sits behind blocks | `level`: `account`, `region`, `onprem`, `vpc`, `zone`, `subnet`, `group` (aliases such as `subscription`, `project`, `vnet`, `resource_group`, `namespace`, `cluster` also work) |
+| **Block** | A component with a title and optional subtitle | `category`: `network`, `compute`, `data`, `integration`, `security`, `ai`, `platform`, `external`; `shape`: `box`, `db`, `cloud`; `flag`: short red text |
+| **Arrow** | A line through two or more points | `flow`: `default`, `ingress`, `data`, `async`; `both=True` for two heads |
+
+Coordinates have y increasing downward, like a whiteboard or a draw.io canvas.
+
+### Layout helpers
+
+| Method | Does |
+|---|---|
+| `d.row(items, x, y)` / `d.column(items, x, y)` | Lay out several blocks at once. An item is a title, a `(title, subtitle)` pair, or `"role:<name>"` |
+| `d.frame(title, boxes, level=...)` | A container sized to wrap the blocks you give it |
+| `d.connect(a, b)` | An arrow between two boxes, choosing the sides and a right-angle route |
+| `d.chain(a, b, c, ...)` | Connect boxes one after another |
+| `d.fan(source, targets)` | Connect one box to several |
+| `d.arrow(p1, p2, ...)` and `elbow(start, end, via_x)` | Full manual control when you want it |
+
+Every block and container also has `.left`, `.right`, `.top`, `.bottom` and `.center` anchors.
+
+### Providers and the service catalogue
+
+`Diagram(provider=...)` sets the provider line under the title, the accent on account-level containers, and the names `d.service()` uses.
+
+| Role | AWS | Azure | Google Cloud | IBM Cloud |
+|---|---|---|---|---|
+| `kubernetes` | Amazon EKS | AKS | GKE | Kubernetes Service |
+| `functions` | Lambda | Azure Functions | Cloud Run functions | Code Engine Functions |
+| `sql_db` | RDS for PostgreSQL | Database for PostgreSQL | Cloud SQL | Databases for PostgreSQL |
+| `object_storage` | Amazon S3 | Blob Storage | Cloud Storage | Cloud Object Storage |
+| `streaming` | Kinesis Data Streams | Event Hubs | Pub/Sub | Event Streams |
+| `transit` | Transit Gateway | Virtual WAN | Network Connectivity Center | Transit Gateway |
+| `key_management` | AWS KMS | Key Vault | Cloud KMS | Key Protect |
+
+There are 35 roles in [`cloudsketch/catalog.py`](cloudsketch/catalog.py); `cloudsketch.roles()` lists them. Providers rename services often, so treat the catalogue as a convenience and check it against the provider's current names. With no provider, roles use generic names such as "Kubernetes Cluster".
+
+Colours, legend labels and provider themes live in [`cloudsketch/styles.py`](cloudsketch/styles.py).
+
+## Examples
+
+Eighteen diagrams from fifteen scripts, each with a `build()` function you can copy and adapt.
+
+| Folder | Example | What it shows |
+|---|---|---|
+| `aws` | [`serverless_api.py`](examples/aws/serverless_api.py) | CloudFront, API Gateway, Lambda, DynamoDB and an async queue |
+| `aws` | [`landing_zone.py`](examples/aws/landing_zone.py) | Network, workload, management and security accounts around a Transit Gateway |
+| `azure` | [`web_app.py`](examples/azure/web_app.py) | Front Door, App Service, Azure SQL, Redis and background jobs |
+| `azure` | [`analytics_platform.py`](examples/azure/analytics_platform.py) | Event Hubs and Data Factory into a lake, Databricks and Synapse |
+| `gcp` | [`cloud_run_services.py`](examples/gcp/cloud_run_services.py) | Cloud Run microservices behind a global load balancer |
+| `gcp` | [`data_analytics.py`](examples/gcp/data_analytics.py) | Pub/Sub, Datastream and Dataflow into BigQuery |
+| `ibm` | [`three_tier_vpc.py`](examples/ibm/three_tier_vpc.py) | Web, app and database tiers on VPC across three zones |
+| `ibm` | [`hub_spoke_landing_zone.py`](examples/ibm/hub_spoke_landing_zone.py) | Transit Gateway, a management hub and two workload VPCs |
+| `ibm` | [`openshift_multizone.py`](examples/ibm/openshift_multizone.py) | Red Hat OpenShift with workers in three zones |
+| `ibm` | [`powervs_hybrid.py`](examples/ibm/powervs_hybrid.py) | On-premises AIX and IBM i extended to Power Virtual Server |
+| `ibm` | [`event_driven_data.py`](examples/ibm/event_driven_data.py) | Event Streams into Code Engine, a lake and a serving database |
+| `multicloud` | [`same_app_four_clouds.py`](examples/multicloud/same_app_four_clouds.py) | One function drawn for AWS, Azure, Google Cloud and IBM Cloud |
+| `general` | [`microservices.py`](examples/general/microservices.py) | Services, their stores and an event bus, with no cloud named |
+| `general` | [`cicd_pipeline.py`](examples/general/cicd_pipeline.py) | Commit to production as a flow diagram |
+| `general` | [`rag_application.py`](examples/general/rag_application.py) | A retrieval-augmented generation application |
+
+Run one, or rebuild everything into `docs/images` and `docs/drawio`:
+
+```
+python examples/aws/serverless_api.py
+python examples/build_all.py
+```
+
+### One description, four clouds
+
+The same `build(provider)` function, called four times.
+
+| | |
+|---|---|
+| ![AWS](docs/images/multicloud/same_app_four_clouds_aws.png) | ![Azure](docs/images/multicloud/same_app_four_clouds_azure.png) |
+| ![Google Cloud](docs/images/multicloud/same_app_four_clouds_gcp.png) | ![IBM Cloud](docs/images/multicloud/same_app_four_clouds_ibm.png) |
+
+### Azure: analytics platform
+![Azure analytics platform](docs/images/azure/analytics_platform.png)
+
+### Google Cloud: microservices on Cloud Run
+![Cloud Run microservices](docs/images/gcp/cloud_run_services.png)
+
+### IBM Cloud: hub-and-spoke landing zone
+![Hub-and-spoke landing zone](docs/images/ibm/hub_spoke_landing_zone.png)
+
+### AWS: serverless web API
+![Serverless web API](docs/images/aws/serverless_api.png)
+
+### No cloud: microservices, a delivery pipeline and an AI application
+![Microservices](docs/images/general/microservices.png)
+![CI/CD pipeline](docs/images/general/cicd_pipeline.png)
+![RAG application](docs/images/general/rag_application.png)
+
+These diagrams are illustrative starting points, not validated designs. Check service names, availability, sizing and compliance requirements for your own provider, region and workload.
+
+## Notebooks
+
+Two example notebooks are in [`notebooks/`](notebooks), both saved with their output so the diagrams show on GitHub.
+
+| Notebook | Use it when |
+|---|---|
+| [`01_standalone_library_embedded.ipynb`](notebooks/01_standalone_library_embedded.ipynb) | You want one self-contained file. The first cells write the library next to the notebook, the rest use it. |
+| [`02_using_installed_library.ipynb`](notebooks/02_using_installed_library.ipynb) | You have installed the package (or will, in its first cell) and only want to import it. It includes the four-cloud example. |
+
+The embedded copy in the first notebook is generated from the package source by `notebooks/_generate.py`; re-run it after changing the library.
+
+## Development
+
+```
+pip install -e ".[dev]"
+pytest
+```
+
+## Licence
+
+MIT. See [LICENSE](LICENSE).
+
+cloudsketch is an independent project. It is not affiliated with or endorsed by Amazon Web Services, Microsoft, Google or IBM. Product and service names are trademarks of their respective owners and are used here only to label diagrams.

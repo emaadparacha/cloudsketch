@@ -1,0 +1,16 @@
+__pycache__/
+*.py[cod]
+*.egg-info/
+build/
+dist/
+.pytest_cache/
+.venv/
+.ipynb_checkpoints/
+.DS_Store
+# example outputs written next to the scripts
+examples/*.png
+examples/*.drawio
+# written or saved by the notebooks
+notebooks/cloudsketch/
+notebooks/*.png
+notebooks/*.drawio
