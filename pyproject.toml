@@ -1,17 +1,28 @@
 [build-system]
-requires = ["setuptools>=61"]
+requires = ["setuptools>=77"]
 build-backend = "setuptools.build_meta"
 
 [project]
 name = "cloudsketch"
 version = "0.1.0"
-description = "Draw cloud and software architecture diagrams in a few lines of Python, and export them to draw.io"
+description = "Draw cloud architecture diagrams in a few lines of Python, with draw.io export. AWS, Azure, Google Cloud and IBM Cloud."
 readme = "README.md"
 requires-python = ">=3.9"
-license = { text = "MIT" }
+license = "MIT"
+license-files = ["LICENSE"]
 authors = [{ name = "Emaad Paracha" }]
 dependencies = ["matplotlib>=3.5"]
-keywords = ["architecture", "diagram", "cloud", "aws", "azure", "gcp", "ibm-cloud", "drawio", "matplotlib"]
+keywords = ["architecture", "diagram", "diagrams-as-code", "cloud", "aws", "azure", "gcp", "ibm-cloud", "drawio", "matplotlib"]
+classifiers = [
+    "Development Status :: 4 - Beta",
+    "Intended Audience :: Developers",
+    "Intended Audience :: Information Technology",
+    "Operating System :: OS Independent",
+    "Programming Language :: Python :: 3",
+    "Programming Language :: Python :: 3 :: Only",
+    "Topic :: Scientific/Engineering :: Visualization",
+    "Topic :: Software Development :: Documentation",
+]
 
 [project.optional-dependencies]
 dev = ["pytest"]
